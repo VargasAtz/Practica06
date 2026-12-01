@@ -11,19 +11,16 @@ void procesarTeclado(char t);
 // Configuración de la pantalla LCD (SDA: 21, SCL: 22)
 LiquidCrystal_I2C lcd(0x27, 16, 2); 
 
-// Pin del sensor DS18B20 (Alimentado a 3.3V)
 const int ONE_WIRE_BUS = 25; 
 OneWire oneWire(ONE_WIRE_BUS);
 DallasTemperature sensors(&oneWire);
 
-// Pines de Actuadores (Relés - Lógica activa en LOW)
 const int RELAY_FOCO = 26;    // IN1 - Calentamiento
 const int RELAY_PELTIER = 27; // IN2 - Enfriamiento
 const int RELAY_VENT1 = 14;   // IN3 - Ventilador 1
 const int RELAY_VENT2 = 12;   // IN4 - Ventilador 2
-const int RELAY_VENT3 = 13;   // IN5 - Ventilador 3 (Acompaña a la Peltier)
+const int RELAY_VENT3 = 13;   // IN5 - Ventilador 3 
 
-// Pines para los LEDs Indicadores (Ubicados en TX2 y RX2)
 const int LED_ROJO = 16;  // GPIO 16 (Calentando)
 const int LED_AZUL = 17;  // GPIO 17 (Enfriando)
 
@@ -53,7 +50,7 @@ int LT = 25; // Low Temp inicial
 
 // Variables para el ingreso de datos por teclado
 bool modoConfig = false;
-char tipoConfig = ' '; // 'A' para HT, 'B' para LT
+char tipoConfig = ' '; 
 String bufferTeclado = "";
 
 // Variable de memoria para el ciclo continuo
